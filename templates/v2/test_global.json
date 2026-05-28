@@ -1,0 +1,229 @@
+{
+  "version": 2,
+  "id": "test_global",
+  "display_name": "test1",
+  "meta": {
+    "imported_at": "2026-05-28T03:28:09.537974+00:00",
+    "source_group_name": "全局豁免规则组",
+    "source_canvas_id": "7642352088271162132",
+    "layout": {
+      "rule_groups": 1,
+      "rules_per_group": 5
+    },
+    "import_note": "参考 Canvas 7642352088271162132 / Group「全局豁免规则组」 / 5 条 Rule"
+  },
+  "defaults": {
+    "group_name": "全局豁免规则组",
+    "canvas_node_code": "sentence"
+  },
+  "variables": [
+    {
+      "key": "group_name",
+      "label": "Rule Group 名称",
+      "mode": "path",
+      "anchor": "",
+      "path": "rule_group.RuleGroupName",
+      "default": "全局豁免规则组",
+      "batch": true
+    }
+  ],
+  "rule_group": {
+    "HitExecuteMode": 2,
+    "IsEnable": true,
+    "OwnerEmail": "lihui.51@bytedance.com",
+    "RuleGroupName": "全局豁免规则组",
+    "RuleGroupType": 1
+  },
+  "rules": [
+    {
+      "Action": {
+        "ActionCode": "approve",
+        "ActionParam": {
+          "tags": "[\"room_pause_filter\"]"
+        }
+      },
+      "ActiveMode": 1,
+      "CalculateExpression": "1  ||  2",
+      "ConditionList": [
+        {
+          "FeatureCode": "treco_room_status",
+          "OperatorCode": "=",
+          "Value": "3"
+        },
+        {
+          "FeatureCode": "treco_room_status",
+          "OperatorCode": "=",
+          "Value": "4"
+        }
+      ],
+      "HitExecuteMode": 2,
+      "IsEnable": true,
+      "OwnerEmail": "lihui.51@bytedance.com",
+      "ParentRuleID": "0",
+      "RuleName": "Room pause filter",
+      "RuleStatus": 1,
+      "RuleType": 0,
+      "SourceCanvasID": "7567155095935126284",
+      "Tags": []
+    },
+    {
+      "Action": {
+        "ActionCode": "approve",
+        "ActionParam": {
+          "tags": "[\"protected_room_filter\"]"
+        }
+      },
+      "ActiveMode": 1,
+      "CalculateExpression": "1  ||  2",
+      "ConditionList": [
+        {
+          "FeatureCode": "treco_room_is_protect",
+          "OperatorCode": "=",
+          "Value": "true"
+        },
+        {
+          "FeatureCode": "user_is_blue_v",
+          "OperatorCode": "=",
+          "Value": "true"
+        }
+      ],
+      "HitExecuteMode": 2,
+      "IsEnable": true,
+      "OwnerEmail": "lihui.51@bytedance.com",
+      "ParentRuleID": "0",
+      "RuleName": "Protected room filter",
+      "RuleStatus": 1,
+      "RuleType": 0,
+      "SourceCanvasID": "0",
+      "Tags": []
+    },
+    {
+      "Action": {
+        "ActionCode": "approve",
+        "ActionParam": {
+          "tags": "[\"private_room_filter\"]"
+        }
+      },
+      "ActiveMode": 1,
+      "CalculateExpression": "1",
+      "ConditionList": [
+        {
+          "FeatureCode": "treco_room_is_secret",
+          "OperatorCode": "=",
+          "Value": "true"
+        }
+      ],
+      "HitExecuteMode": 2,
+      "IsEnable": true,
+      "OwnerEmail": "lihui.51@bytedance.com",
+      "ParentRuleID": "0",
+      "RuleName": "Private room filter",
+      "RuleStatus": 1,
+      "RuleType": 0,
+      "SourceCanvasID": "7426706789062281989",
+      "Tags": []
+    },
+    {
+      "Action": {
+        "ActionCode": "approve",
+        "ActionParam": {
+          "tags": "[\"gpppa filter\"]"
+        }
+      },
+      "ActiveMode": 1,
+      "CalculateExpression": "1  ||  2  ||  3  ||  4",
+      "ConditionList": [
+        {
+          "FeatureCode": "treco_user_has_gpppa_tag",
+          "OperatorCode": "=",
+          "Value": "true"
+        },
+        {
+          "FeatureCode": "treco_user_is_hppia_news_account",
+          "OperatorCode": "=",
+          "Value": "true"
+        },
+        {
+          "FeatureCode": "treco_anchor_arena_tag_id",
+          "OperatorCode": "contains any",
+          "Value": "[\"32\"]"
+        },
+        {
+          "FeatureCode": "treco_anchor_arena_parent_tag_id",
+          "OperatorCode": "contains any",
+          "Value": "[\"32\"]"
+        }
+      ],
+      "HitExecuteMode": 2,
+      "IsEnable": true,
+      "OwnerEmail": "jinxuerong@bytedance.com",
+      "ParentRuleID": "0",
+      "RuleName": "GPPPA filter",
+      "RuleStatus": 1,
+      "RuleType": 0,
+      "SourceCanvasID": "7576773983865981707",
+      "Tags": []
+    },
+    {
+      "Action": {
+        "ActionCode": "approve",
+        "ActionParam": {
+          "tags": "[\"Filter_Bundle_Punishment\"]"
+        }
+      },
+      "ActiveMode": 1,
+      "CalculateExpression": "1||2||3||4||5  ||  6 ||  7  ||  8",
+      "ConditionList": [
+        {
+          "FeatureCode": "room_active_eco_punish_type_ids",
+          "OperatorCode": "contains",
+          "Value": "85"
+        },
+        {
+          "FeatureCode": "room_active_eco_punish_type_ids",
+          "OperatorCode": "contains",
+          "Value": "86"
+        },
+        {
+          "FeatureCode": "room_active_eco_punish_type_ids",
+          "OperatorCode": "contains",
+          "Value": "42"
+        },
+        {
+          "FeatureCode": "room_active_eco_punish_type_ids",
+          "OperatorCode": "contains",
+          "Value": "43"
+        },
+        {
+          "FeatureCode": "treco_room_is_ban_gift_lmg",
+          "OperatorCode": "=",
+          "Value": "true"
+        },
+        {
+          "FeatureCode": "treco_room_is_ban_gift_all",
+          "OperatorCode": "=",
+          "Value": "true"
+        },
+        {
+          "FeatureCode": "room_active_eco_punish_type_ids",
+          "OperatorCode": "contains",
+          "Value": "89"
+        },
+        {
+          "FeatureCode": "treco_room_switcher_gift",
+          "OperatorCode": "=",
+          "Value": "false"
+        }
+      ],
+      "HitExecuteMode": 2,
+      "IsEnable": true,
+      "OwnerEmail": "jinxuerong@bytedance.com",
+      "ParentRuleID": "0",
+      "RuleName": "Filter_Bundle_Punishment",
+      "RuleStatus": 1,
+      "RuleType": 0,
+      "SourceCanvasID": "7618493656118872888",
+      "Tags": []
+    }
+  ]
+}

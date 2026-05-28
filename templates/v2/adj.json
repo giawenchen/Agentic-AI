@@ -1,0 +1,497 @@
+{
+  "version": 2,
+  "id": "adj",
+  "display_name": "模版 — Low-Interaction",
+  "meta": {
+    "imported_at": "2026-05-27T23:59:03.997516+00:00",
+    "source_group_name": "Low-Interaction",
+    "source_canvas_id": "7644339493051779861",
+    "layout": {
+      "rule_groups": 1,
+      "rules_per_group": 3
+    },
+    "anchor_policy_code": "e9ff4889",
+    "import_note": "参考 Canvas 7644339493051779861 / Group「Low-Interaction」 / 3 条 Rule"
+  },
+  "defaults": {
+    "owner_email": "lihui.51@bytedance.com",
+    "group_name": "Low-Interaction",
+    "canvas_node_code": "sentence",
+    "policy_code": "e9ff4889"
+  },
+  "variables": [
+    {
+      "key": "policy_code",
+      "label": "Policy Code（全文替换）",
+      "mode": "global_replace",
+      "anchor": "e9ff4889",
+      "path": "",
+      "default": "e9ff4889",
+      "batch": true
+    },
+    {
+      "key": "group_name",
+      "label": "Rule Group 名称",
+      "mode": "path",
+      "anchor": "",
+      "path": "rule_group.RuleGroupName",
+      "default": "Low-Interaction",
+      "batch": true
+    },
+    {
+      "key": "owner_email",
+      "label": "Owner 邮箱",
+      "mode": "path",
+      "anchor": "",
+      "path": "rule_group.OwnerEmail",
+      "default": "lihui.51@bytedance.com",
+      "batch": false
+    }
+  ],
+  "rule_group": {
+    "HitExecuteMode": 2,
+    "IsEnable": true,
+    "OwnerEmail": "lihui.51@bytedance.com",
+    "RuleGroupName": "Low-Interaction",
+    "RuleGroupType": 1
+  },
+  "rules": [
+    {
+      "Action": {
+        "ActionBranchRules": [
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "TRECO_Warning_Host_Gift",
+                "punish_reason_id": "8101",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "LIVE_LMG",
+                "sub_source_id": "8100"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "gift_warn",
+                  "Name": "[Room]gift warn"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1 && 2",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_spam_policy_detected_count_e9ff4889",
+                "OperatorCode": "=",
+                "Value": "1"
+              },
+              {
+                "FeatureCode": "review_source",
+                "OperatorCode": "=",
+                "Value": "human_review"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"lihui.51@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          },
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "TRECO_BanAccess_Host_GiftWholeLive",
+                "punish_reason_id": "8101",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "LIVE_LMG",
+                "sub_source_id": "8100"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "gift",
+                  "Name": "[Room]gift ban"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1 && 2",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_spam_policy_detected_count_e9ff4889",
+                "OperatorCode": ">=",
+                "Value": "2"
+              },
+              {
+                "FeatureCode": "review_source",
+                "OperatorCode": "=",
+                "Value": "human_review"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"lihui.51@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          },
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "TRECO_Warning_Host_Gift",
+                "punish_reason_id": "8201",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "LIVE_LMG",
+                "sub_source_id": "8200"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "gift_warn",
+                  "Name": "[Room]gift warn"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1 && 2",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_spam_policy_detected_count_e9ff4889",
+                "OperatorCode": "=",
+                "Value": "1"
+              },
+              {
+                "FeatureCode": "review_source",
+                "OperatorCode": "=",
+                "Value": "machine_review"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"jinxuerong@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          },
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "TRECO_BanAccess_Host_GiftWholeLive",
+                "punish_reason_id": "8201",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "LIVE_LMG",
+                "sub_source_id": "8200"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "gift",
+                  "Name": "[Room]gift ban"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1 && 2",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_spam_policy_detected_count_e9ff4889",
+                "OperatorCode": ">=",
+                "Value": "2"
+              },
+              {
+                "FeatureCode": "review_source",
+                "OperatorCode": "=",
+                "Value": "machine_review"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"jinxuerong@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          }
+        ],
+        "ActionCode": "sentence",
+        "ActionParam": {
+          "punish_reason_id": "8101",
+          "punish_reason_starling_key": "ttlive_LMGPolicy_lowQualityContent",
+          "tags": "[\"sentence\"]"
+        }
+      },
+      "ActiveMode": 1,
+      "CalculateExpression": "1 && 2 && 3",
+      "ConditionList": [
+        {
+          "FeatureCode": "detected_policy_codes",
+          "OperatorCode": "contains",
+          "Value": "e9ff4889"
+        },
+        {
+          "FeatureCode": "sentence_target",
+          "OperatorCode": "=",
+          "Value": "anchor"
+        },
+        {
+          "FeatureCode": "anchor_room_punish_count_e9ff4889_lmg_7_day",
+          "OperatorCode": "<=",
+          "Value": "1"
+        }
+      ],
+      "HitExecuteMode": 2,
+      "IsEnable": true,
+      "OwnerEmail": "lihui.51@bytedance.com",
+      "ParentRuleID": "0",
+      "RuleName": "room_punish",
+      "RuleStatus": 1,
+      "RuleType": 0,
+      "SourceCanvasID": "7613182031471987512",
+      "Tags": []
+    },
+    {
+      "Action": {
+        "ActionBranchRules": [
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "TRECO_BanAccess_Host_GiftWholeLive",
+                "punish_reason_id": "8101",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "LIVE_LMG",
+                "sub_source_id": "8100"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "gift",
+                  "Name": "[Room]gift ban"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1 && 2",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_spam_policy_detected_count_e9ff4889",
+                "OperatorCode": ">=",
+                "Value": "1"
+              },
+              {
+                "FeatureCode": "review_source",
+                "OperatorCode": "=",
+                "Value": "human_review"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"lihui.51@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          },
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "TRECO_BanAccess_Host_GiftWholeLive",
+                "punish_reason_id": "8201",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "LIVE_LMG",
+                "sub_source_id": "8200"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "gift",
+                  "Name": "[Room]gift ban"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1 && 2",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_spam_policy_detected_count_e9ff4889",
+                "OperatorCode": ">=",
+                "Value": "1"
+              },
+              {
+                "FeatureCode": "review_source",
+                "OperatorCode": "=",
+                "Value": "machine_review"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"jinxuerong@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          }
+        ],
+        "ActionCode": "sentence",
+        "ActionParam": {
+          "punish_reason_id": "8101",
+          "punish_reason_starling_key": "ttlive_LMGPolicy_lowQualityContent",
+          "tags": "[\"sentence\"]"
+        }
+      },
+      "ActiveMode": 1,
+      "CalculateExpression": "1 && 2 && 3",
+      "ConditionList": [
+        {
+          "FeatureCode": "detected_policy_codes",
+          "OperatorCode": "contains",
+          "Value": "e9ff4889"
+        },
+        {
+          "FeatureCode": "sentence_target",
+          "OperatorCode": "=",
+          "Value": "anchor"
+        },
+        {
+          "FeatureCode": "anchor_room_punish_count_e9ff4889_lmg_7_day",
+          "OperatorCode": ">=",
+          "Value": "2"
+        }
+      ],
+      "HitExecuteMode": 2,
+      "IsEnable": true,
+      "OwnerEmail": "lihui.51@bytedance.com",
+      "ParentRuleID": "0",
+      "RuleName": "room_punish strict",
+      "RuleStatus": 1,
+      "RuleType": 0,
+      "SourceCanvasID": "7611704709182819128",
+      "Tags": []
+    },
+    {
+      "Action": {
+        "ActionBranchRules": [
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "TRECO_BanAccess_Host_Gift_Emergency",
+                "punish_reason_id": "8103",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge ",
+                "source": "LIVE_LMG",
+                "sub_source_id": "8100"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "account_7d",
+                  "Name": "[Account]gift ban 7 days"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1",
+            "ConditionList": [
+              {
+                "FeatureCode": "anchor_account_punish_count_e9ff4889_lmg_365_day",
+                "OperatorCode": "=",
+                "Value": "0"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"lihui.51@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          },
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "TRECO_BanAccess_Host_Gift_Emergency",
+                "punish_reason_id": "8103",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "LIVE_LMG",
+                "sub_source_id": "8100"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "account_14d",
+                  "Name": "[Account]gift ban 14 days"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1",
+            "ConditionList": [
+              {
+                "FeatureCode": "anchor_account_punish_count_e9ff4889_lmg_365_day",
+                "OperatorCode": ">=",
+                "Value": "1"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"lihui.51@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          }
+        ],
+        "ActionCode": "sentence",
+        "ActionParam": {
+          "punish_reason_id": "8103",
+          "tags": "[\"sentence\"]"
+        }
+      },
+      "ActiveMode": 1,
+      "CalculateExpression": "1&&2&&3",
+      "ConditionList": [
+        {
+          "FeatureCode": "detected_policy_codes",
+          "OperatorCode": "contains",
+          "Value": "e9ff4889"
+        },
+        {
+          "FeatureCode": "sentence_target",
+          "OperatorCode": "=",
+          "Value": "anchor"
+        },
+        {
+          "FeatureCode": "anchor_room_punish_count_e9ff4889_lmg_7_day",
+          "OperatorCode": ">=",
+          "Value": "4"
+        }
+      ],
+      "HitExecuteMode": 2,
+      "IsEnable": true,
+      "OwnerEmail": "lihui.51@bytedance.com",
+      "ParentRuleID": "0",
+      "RuleName": "account_punish",
+      "RuleStatus": 1,
+      "RuleType": 0,
+      "SourceCanvasID": "7611704709182819128",
+      "Tags": []
+    }
+  ]
+}

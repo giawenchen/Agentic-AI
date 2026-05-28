@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+
+# Packaging
+*.egg-info/
+dist/
+build/
+
+# Playwright profiles
+.arena_playwright_profile/
+
+# Local outputs
+out/
+
+# OS
+.DS_Store

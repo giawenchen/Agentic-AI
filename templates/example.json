@@ -1,0 +1,93 @@
+{
+  "name": "example",
+  "saveRuleGroup": {
+    "url": "https://arena.tiktok-row.net/api/arena/treco/idsp/saveRuleGroup",
+    "body": {
+      "RuleGroup": {
+        "RuleGroupType": 1,
+        "HitExecuteMode": 2,
+        "OwnerEmail": "jiawenchen@bytedance.com",
+        "RuleGroupName": "rulegroup_1",
+        "IsEnable": true
+      },
+      "CanvasNodeCode": "sentence",
+      "CanvasID": "7642352088271162132"
+    }
+  },
+  "saveRule": {
+    "url": "https://arena.tiktok-row.net/api/arena/treco/idsp/saveRule",
+    "body": {
+      "CanvasID": "7642352088271162132",
+      "CanvasNodeCode": "sentence",
+      "RuleGroupID": "7644363552031689493",
+      "Rule": {
+        "IsEnable": true,
+        "OwnerEmail": "jiawenchen@bytedance.com",
+        "ActiveMode": 1,
+        "HitExecuteMode": 2,
+        "Action": {
+          "ActionBranchRules": [
+            {
+              "IsEnable": true,
+              "OwnerEmail": [
+                "jiawenchen@bytedance.com"
+              ],
+              "ActiveMode": 1,
+              "HitExecuteMode": 2,
+              "ConditionList": [
+                {
+                  "OperatorCode": "=",
+                  "FeatureCode": "anchor_account_punish_count_c3d1c771_lmg_365_day",
+                  "Value": 2
+                },
+                {
+                  "OperatorCode": "!=",
+                  "FeatureCode": "treco_anchor_policy_count_64954d16_7_day",
+                  "Value": 1
+                }
+              ],
+              "RuleType": 1,
+              "RuleName": "",
+              "Action": {
+                "SentenceActions": [
+                  {
+                    "Code": "gift_warn",
+                    "Name": "[Room]gift warn"
+                  }
+                ],
+                "ActionParam": {
+                  "source": "LIVE_LMG",
+                  "sub_source_id": "8200",
+                  "punish_reason_id": "8201"
+                }
+              },
+              "CalculateExpression": "1 && 2"
+            }
+          ],
+          "ActionCode": "sentence",
+          "ActionParam": {}
+        },
+        "ConditionList": [
+          {
+            "OperatorCode": "contains",
+            "FeatureCode": "detected_policy_codes",
+            "Value": "e9b0f58d"
+          },
+          {
+            "OperatorCode": "=",
+            "FeatureCode": "sentence_target",
+            "Value": "anchor"
+          },
+          {
+            "OperatorCode": "=",
+            "FeatureCode": "account_eco_enforce_cnt_room_level_815529ea_1_day",
+            "Value": 1
+          }
+        ],
+        "RuleName": "rule",
+        "CalculateExpression": "1 && 2 && 3"
+      },
+      "ModifiedActionBranchRuleIDList": []
+    }
+  }
+}

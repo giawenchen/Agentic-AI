@@ -1,0 +1,20 @@
+{
+  "templates": [
+    {
+      "id": "template_1_shallow",
+      "display_name": "模版1 — Shallow Engagement（1 Group + 3 Rules）"
+    },
+    {
+      "id": "adj",
+      "display_name": "模版 — Low-Interaction"
+    },
+    {
+      "id": "527adj",
+      "display_name": "Low_interaction_adj"
+    },
+    {
+      "id": "test_global",
+      "display_name": "test1"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+curl 'https://arena.tiktok-row.net/api/arena/treco/idsp/saveRuleGroup' \
+  -H 'content-type: application/json' \
+  --data-raw '{"RuleGroup":{"RuleGroupType":1,"HitExecuteMode":2,"OwnerEmail":"jiawenchen@bytedance.com","RuleGroupName":"rulegroup_1","IsEnable":true},"CanvasNodeCode":"sentence","CanvasID":"7642352088271162132"}'
+

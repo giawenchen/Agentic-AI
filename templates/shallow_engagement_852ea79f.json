@@ -1,0 +1,446 @@
+{
+  "meta": {
+    "source_group_name": "Shallow Engagement_Minimal or Aimless Movement",
+    "source_policy_code": "852ea79f",
+    "reference_rule_group_id": "7639902055088245522"
+  },
+  "rules": [
+    {
+      "Action": {
+        "ActionBranchRules": [
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "TRECO_Warning_Host_Gift",
+                "punish_reason_id": "101005",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "Eco_Governance",
+                "sub_source_id": "101000"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "gift_warn",
+                  "Name": "[Room]gift warn"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1 && 2",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_policy_detected_count_852ea79f",
+                "OperatorCode": "=",
+                "Value": "1"
+              },
+              {
+                "FeatureCode": "review_source",
+                "OperatorCode": "=",
+                "Value": "human_review"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"lihui.51@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          },
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "LMG_Merge_WholeLIVEGiftBan_Host",
+                "punish_reason_id": "101005",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "Eco_Governance",
+                "sub_source_id": "101000"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "gift",
+                  "Name": "[Room]gift ban"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1 && 2",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_policy_detected_count_852ea79f",
+                "OperatorCode": ">=",
+                "Value": "2"
+              },
+              {
+                "FeatureCode": "review_source",
+                "OperatorCode": "=",
+                "Value": "human_review"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"lihui.51@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          },
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "TRECO_Warning_Host_Gift",
+                "punish_reason_id": "101104",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "Eco_Governance",
+                "sub_source_id": "101100"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "gift_warn",
+                  "Name": "[Room]gift warn"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1 && 2",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_policy_detected_count_852ea79f",
+                "OperatorCode": "=",
+                "Value": "1"
+              },
+              {
+                "FeatureCode": "review_source",
+                "OperatorCode": "=",
+                "Value": "machine_review"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"jinxuerong@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          },
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "LMG_Merge_WholeLIVEGiftBan_Host",
+                "punish_reason_id": "101104",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "Eco_Governance",
+                "sub_source_id": "101100"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "gift",
+                  "Name": "[Room]gift ban"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1 && 2",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_policy_detected_count_852ea79f",
+                "OperatorCode": ">=",
+                "Value": "2"
+              },
+              {
+                "FeatureCode": "review_source",
+                "OperatorCode": "=",
+                "Value": "machine_review"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"jinxuerong@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          }
+        ],
+        "ActionCode": "sentence",
+        "ActionParam": {
+          "punish_reason_id": "8101",
+          "punish_reason_starling_key": "ttlive_LMGPolicy_lowQualityContent",
+          "tags": "[\"sentence\"]"
+        }
+      },
+      "ActiveMode": 1,
+      "CalculateExpression": "1 && 2 && 3",
+      "ConditionList": [
+        {
+          "FeatureCode": "detected_policy_codes",
+          "OperatorCode": "contains",
+          "Value": "852ea79f"
+        },
+        {
+          "FeatureCode": "sentence_target",
+          "OperatorCode": "=",
+          "Value": "anchor"
+        },
+        {
+          "FeatureCode": "account_eco_enforce_cnt_room_level_852ea79f_7_day",
+          "OperatorCode": "<=",
+          "Value": "1"
+        }
+      ],
+      "HitExecuteMode": 2,
+      "IsEnable": true,
+      "OwnerEmail": "lihui.51@bytedance.com",
+      "ParentRuleID": "0",
+      "RuleName": "room_punish 852ea79f",
+      "RuleStatus": 1,
+      "RuleType": 0,
+      "SourceCanvasID": "0",
+      "Tags": []
+    },
+    {
+      "Action": {
+        "ActionBranchRules": [
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "LMG_Merge_WholeLIVEGiftBan_Host",
+                "punish_reason_id": "101005",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "Eco_Governance",
+                "sub_source_id": "101000"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "gift",
+                  "Name": "[Room]gift ban"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1 && 2",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_policy_detected_count_852ea79f",
+                "OperatorCode": ">=",
+                "Value": "1"
+              },
+              {
+                "FeatureCode": "review_source",
+                "OperatorCode": "=",
+                "Value": "human_review"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"lihui.51@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          },
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "LMG_Merge_WholeLIVEGiftBan_Host",
+                "punish_reason_id": "101104",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "Eco_Governance",
+                "sub_source_id": "101100"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "gift",
+                  "Name": "[Room]gift ban"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1 && 2",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_policy_detected_count_852ea79f",
+                "OperatorCode": ">=",
+                "Value": "1"
+              },
+              {
+                "FeatureCode": "review_source",
+                "OperatorCode": "=",
+                "Value": "machine_review"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"jinxuerong@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          }
+        ],
+        "ActionCode": "sentence",
+        "ActionParam": {
+          "punish_reason_id": "8101",
+          "punish_reason_starling_key": "ttlive_LMGPolicy_lowQualityContent",
+          "tags": "[\"sentence\"]"
+        }
+      },
+      "ActiveMode": 1,
+      "CalculateExpression": "1 && 2 && 3",
+      "ConditionList": [
+        {
+          "FeatureCode": "detected_policy_codes",
+          "OperatorCode": "contains",
+          "Value": "852ea79f"
+        },
+        {
+          "FeatureCode": "sentence_target",
+          "OperatorCode": "=",
+          "Value": "anchor"
+        },
+        {
+          "FeatureCode": "account_eco_enforce_cnt_room_level_852ea79f_7_day",
+          "OperatorCode": ">=",
+          "Value": "2"
+        }
+      ],
+      "HitExecuteMode": 2,
+      "IsEnable": true,
+      "OwnerEmail": "lihui.51@bytedance.com",
+      "ParentRuleID": "0",
+      "RuleName": "room_punish strict 852ea79f",
+      "RuleStatus": 1,
+      "RuleType": 0,
+      "SourceCanvasID": "0",
+      "Tags": []
+    },
+    {
+      "Action": {
+        "ActionBranchRules": [
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "LMG_Merge_AccountWholeLIVEGiftBan_Host",
+                "punish_reason_id": "101204",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge ",
+                "source": "Eco_Governance",
+                "sub_source_id": "101200"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "account_7d",
+                  "Name": "[Account]gift ban 7 days"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_policy_detected_count_852ea79f",
+                "OperatorCode": "=",
+                "Value": "0"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"lihui.51@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          },
+          {
+            "Action": {
+              "ActionCode": "",
+              "ActionParam": {
+                "perception_code": "LMG_Merge_AccountWholeLIVEGiftBan_Host",
+                "punish_reason_id": "101204",
+                "punish_reason_starling_key": "ttlive_rulesGuidance_engageInteraction_reason_merge",
+                "source": "Eco_Governance",
+                "sub_source_id": "101200"
+              },
+              "SentenceActions": [
+                {
+                  "Code": "account_14d",
+                  "Name": "[Account]gift ban 14 days"
+                }
+              ]
+            },
+            "ActiveMode": 1,
+            "CalculateExpression": "1",
+            "ConditionList": [
+              {
+                "FeatureCode": "room_policy_detected_count_852ea79f",
+                "OperatorCode": ">=",
+                "Value": "1"
+              }
+            ],
+            "HitExecuteMode": 2,
+            "IsEnable": true,
+            "OwnerEmail": "[\"lihui.51@bytedance.com\"]",
+            "ParentRuleID": "0",
+            "RuleName": "",
+            "RuleStatus": 2,
+            "RuleType": 1,
+            "SourceCanvasID": "0",
+            "Tags": []
+          }
+        ],
+        "ActionCode": "sentence",
+        "ActionParam": {
+          "punish_reason_id": "8103",
+          "tags": "[\"sentence\"]"
+        }
+      },
+      "ActiveMode": 1,
+      "CalculateExpression": "1&&2&&3",
+      "ConditionList": [
+        {
+          "FeatureCode": "detected_policy_codes",
+          "OperatorCode": "contains",
+          "Value": "852ea79f"
+        },
+        {
+          "FeatureCode": "sentence_target",
+          "OperatorCode": "=",
+          "Value": "anchor"
+        },
+        {
+          "FeatureCode": "account_eco_enforce_cnt_room_level_852ea79f_7_day",
+          "OperatorCode": ">=",
+          "Value": "4"
+        }
+      ],
+      "HitExecuteMode": 2,
+      "IsEnable": true,
+      "OwnerEmail": "lihui.51@bytedance.com",
+      "ParentRuleID": "0",
+      "RuleName": "account_punish 852ea79f",
+      "RuleStatus": 1,
+      "RuleType": 0,
+      "SourceCanvasID": "0",
+      "Tags": []
+    }
+  ]
+}
